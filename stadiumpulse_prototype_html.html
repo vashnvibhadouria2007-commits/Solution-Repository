@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/uSD8EADsRw36UcoDYOv378QksMPupyj9/20bcb215-5e5a-4842-9b6a-375a55ee0e2c/files/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StadiumPulse AI — FIFA World Cup 2026 Prototype</title>
+<style>
+  :root{
+    --green:#059669; --green-dark:#065f46; --dark:#0f172a; --panel:#111827;
+    --accent:#4ade80; --text:#e2e8f0; --muted:#94a3b8;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(180deg,#0b1220,#0f172a 40%);color:var(--text);}
+  header{padding:22px 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e293b;position:sticky;top:0;background:#0b1220ee;backdrop-filter:blur(6px);z-index:50;}
+  header .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;}
+  header .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);}
+  header .tag{color:var(--muted);font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+  nav{display:flex;gap:6px;flex-wrap:wrap;}
+  nav button{background:transparent;border:1px solid #1e293b;color:var(--text);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:13px;transition:.2s;}
+  nav button.active,nav button:hover{background:var(--green);border-color:var(--green);}
+  main{max-width:1180px;margin:0 auto;padding:26px 20px 60px;}
+  .hero{text-align:center;padding:40px 10px 20px;}
+  .hero h1{font-size:38px;margin:0 0 6px;background:linear-gradient(90deg,#4ade80,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p{color:var(--muted);max-width:640px;margin:0 auto;font-size:15px;}
+  .kpis{display:flex;gap:14px;margin:30px 0;flex-wrap:wrap;justify-content:center;}
+  .kpi{background:var(--panel);border:1px solid #1e293b;border-radius:12px;padding:16px 22px;text-align:center;min-width:130px;}
+  .kpi .n{font-size:24px;font-weight:800;color:var(--accent);}
+  .kpi .l{font-size:11px;color:var(--muted);margin-top:4px;}
+  .panel{display:none;animation:fade .3s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .card{background:var(--panel);border:1px solid #1e293b;border-radius:14px;padding:20px;margin-bottom:16px;}
+  .card h3{margin-top:0;color:#4ade80;font-size:15px;}
+  .grid2{display:grid;grid-template-columns:1.1fr 0.9fr;gap:16px;}
+  @media(max-width:900px){.grid2{grid-template-columns:1fr;}}
+
+  /* Concierge chat */
+  .chat-window{height:340px;overflow-y:auto;background:#0b1220;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;border:1px solid #1e293b;}
+  .msg{max-width:78%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4;}
+  .msg.bot{background:#1e293b;align-self:flex-start;border-bottom-left-radius:4px;}
+  .msg.user{background:var(--green);align-self:flex-end;border-bottom-right-radius:4px;}
+  .chat-input{display:flex;gap:8px;margin-top:12px;}
+  .chat-input input{flex:1;padding:11px 14px;border-radius:10px;border:1px solid #1e293b;background:#0b1220;color:var(--text);}
+  .chat-input button{background:var(--green);border:none;color:white;padding:0 18px;border-radius:10px;cursor:pointer;font-weight:600;}
+  .langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .lang-chip{background:#1e293b;border-radius:14px;padding:4px 10px;font-size:11px;color:var(--muted);}
+  .suggest{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .suggest span{background:#1e293b;padding:6px 12px;border-radius:16px;font-size:12px;cursor:pointer;border:1px solid #334155;}
+  .suggest span:hover{border-color:var(--green);color:#4ade80;}
+
+  /* Crowd heatmap */
+  .venue-map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px;}
+  .zone{height:52px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#0b1220;transition:.4s;}
+  .alert-box{background:#1c1208;border:1px solid #92400e;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:13px;color:#fbbf24;}
+  .badge{display:inline-block;background:#0c4a6e;color:#7dd3fc;border-radius:10px;padding:2px 9px;font-size:10px;margin-right:6px;}
+
+  /* Ops copilot */
+  .ticket{background:#0b1220;border:1px solid #1e293b;border-radius:10px;padding:12px;margin-bottom:10px;font-size:13px;}
+  .ticket .top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:6px;}
+  .sev{padding:2px 8px;border-radius:8px;font-size:10px;font-weight:700;}
+  .sev.high{background:#7f1d1d;color:#fca5a5;}
+  .sev.med{background:#78350f;color:#fcd34d;}
+  .sev.low{background:#14532d;color:#86efac;}
+
+  /* Accessibility */
+  .toggle-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #1e293b;}
+  .switch{width:44px;height:24px;background:#1e293b;border-radius:14px;position:relative;cursor:pointer;}
+  .switch.on{background:var(--green);}
+  .switch .knob{width:18px;height:18px;background:white;border-radius:50%;position:absolute;top:3px;left:3px;transition:.2s;}
+  .switch.on .knob{left:23px;}
+
+  /* Transport */
+  .route-card{display:flex;justify-content:space-between;align-items:center;background:#0b1220;border:1px solid #1e293b;border-radius:10px;padding:12px 16px;margin-bottom:10px;}
+  .route-card.best{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset;}
+  .co2{font-size:11px;color:var(--muted);}
+  .co2 b{color:#4ade80;}
+
+  /* Dashboard */
+  .brief{background:#0b1220;border:1px solid #1e293b;border-radius:10px;padding:16px;font-size:13.5px;line-height:1.6;}
+  .brief .tag2{color:#4ade80;font-weight:700;}
+  footer{text-align:center;color:var(--muted);font-size:11.5px;padding:30px 10px;border-top:1px solid #1e293b;margin-top:30px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><div class="dot"></div>StadiumPulse AI <span class="tag" style="margin-left:8px;">FIFA World Cup 2026 Prototype</span></div>
+  <nav id="nav">
+    <button data-p="concierge" class="active">Fan Concierge</button>
+    <button data-p="crowd">Crowd Intelligence</button>
+    <button data-p="ops">Ops Copilot</button>
+    <button data-p="access">Accessibility</button>
+    <button data-p="transport">Transport &amp; Sustainability</button>
+    <button data-p="dashboard">Control Room</button>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>StadiumPulse AI</h1>
+    <p>A GenAI command &amp; experience platform enhancing navigation, crowd safety, accessibility, transportation, sustainability, and real-time decisions across the 2026 tournament's 16 host cities.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">16</div><div class="l">HOST CITIES</div></div>
+    <div class="kpi"><div class="n">42+</div><div class="l">LANGUAGES</div></div>
+    <div class="kpi"><div class="n">&lt;3s</div><div class="l">RESPONSE LATENCY</div></div>
+    <div class="kpi"><div class="n">-30%</div><div class="l">INCIDENT RESPONSE TIME</div></div>
+  </div>
+
+  <!-- CONCIERGE -->
+  <section class="panel active" id="concierge">
+    <div class="grid2">
+      <div class="card">
+        <h3>🗺️ AI Concierge — Multilingual Fan Assistant</h3>
+        <div class="chat-window" id="chatWin">
+          <div class="msg bot">👋 Hi! I'm your StadiumPulse Concierge. Ask me anything — navigation, seats, food, accessibility, or transit. I speak 42+ languages.</div>
+        </div>
+        <div class="suggest">
+          <span onclick="askDemo('How do I get to Gate C from here?')">How do I get to Gate C?</span>
+          <span onclick="askDemo('Where is the nearest accessible restroom?')">Nearest accessible restroom?</span>
+          <span onclick="askDemo('¿Dónde está mi asiento, sección 214?')">¿Dónde está mi asiento?</span>
+          <span onclick="askDemo('Where can I get halal food nearby?')">Halal food nearby?</span>
+        </div>
+        <div class="chat-input">
+          <input id="chatInput" placeholder="Type a question in any language..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button onclick="sendChat()">Send</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🌐 Live Language Coverage</h3>
+        <p style="color:var(--muted);font-size:13px;">Real-time speech-to-text, translation, and text-to-speech grounded in venue-specific knowledge (RAG) — no hallucinated directions.</p>
+        <div class="langs">
+          <span class="lang-chip">English</span><span class="lang-chip">Español</span><span class="lang-chip">Français</span>
+          <span class="lang-chip">Português</span><span class="lang-chip">العربية</span><span class="lang-chip">中文</span>
+          <span class="lang-chip">日本語</span><span class="lang-chip">한국어</span><span class="lang-chip">Deutsch</span>
+          <span class="lang-chip">हिन्दी</span><span class="lang-chip">Italiano</span><span class="lang-chip">+31 more</span>
+        </div>
+        <h3 style="margin-top:22px;">📍 Wayfinding Modes</h3>
+        <ul style="color:var(--muted);font-size:13px;">
+          <li>Indoor concourse navigation via kiosk / AR camera overlay</li>
+          <li>Seat-finder with shortest-crowd-adjusted path</li>
+          <li>Voice mode for hands-free / low-vision use</li>
+          <li>Offline fallback with on-device translation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROWD -->
+  <section class="panel" id="crowd">
+    <div class="grid2">
+      <div class="card">
+        <h3>🚦 Live Crowd Density — Generative Flow Forecast</h3>
+        <p style="color:var(--muted);font-size:13px;">Computer-vision density estimates + generative forecasting predict congestion 15–45 min ahead.</p>
+        <div class="venue-map" id="venueMap"></div>
+        <div class="alert-box" id="crowdAlert">⚠️ <b>AI Forecast:</b> Gate C will reach 92% capacity in ~18 minutes. Recommended action: open overflow lane 3, redirect concourse signage to Gate D, notify 6 nearby stewards.</div>
+      </div>
+      <div class="card">
+        <h3>📊 Zone Status Legend</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+          <div><span class="badge" style="background:#14532d;color:#86efac;">●</span>Low (0–50%)</div>
+          <div><span class="badge" style="background:#78350f;color:#fcd34d;">●</span>Moderate (50–80%)</div>
+          <div><span class="badge" style="background:#7f1d1d;color:#fca5a5;">●</span>High — action needed (80%+)</div>
+        </div>
+        <button onclick="regenForecast()" style="margin-top:16px;background:var(--green);border:none;color:white;padding:10px 16px;border-radius:8px;cursor:pointer;width:100%;">🔄 Regenerate Forecast</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPS -->
+  <section class="panel" id="ops">
+    <div class="grid2">
+      <div class="card">
+        <h3>🎧 Operations Copilot — Staff &amp; Volunteer Assistant</h3>
+        <div class="ticket"><div class="top"><span>Volunteer #4471 · Gate B</span><span class="sev high">HIGH</span></div>
+        "Fan reporting chest pain, Section 118, row 12." <br><b>Copilot:</b> Medical protocol triggered — nearest first-aid team dispatched (ETA 2 min). Keep fan seated, clear aisle, do not move patient.</div>
+        <div class="ticket"><div class="top"><span>Steward #212 · Concourse North</span><span class="sev med">MEDIUM</span></div>
+        "Lost child reported near Gate D." <br><b>Copilot:</b> Lost-child protocol initiated. Description broadcast to all north-concourse staff in EN/ES/FR. Reunification point: Guest Services Booth 3.</div>
+        <div class="ticket"><div class="top"><span>Volunteer #108 · Info Desk</span><span class="sev low">LOW</span></div>
+        "Fan asking about re-entry policy after halftime." <br><b>Copilot:</b> Re-entry allowed with wristband scan only at Gates A &amp; C. Answer auto-translated for volunteer's preferred language.</div>
+        <div class="chat-input">
+          <input id="opsInput" placeholder="Ask the Ops Copilot a policy or procedure question..." onkeydown="if(event.key==='Enter')askOps()">
+          <button onclick="askOps()">Ask</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📋 Shift Briefing (AI-generated)</h3>
+        <div class="brief" id="briefing">Generating today's shift summary...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESSIBILITY -->
+  <section class="panel" id="access">
+    <div class="grid2">
+      <div class="card">
+        <h3>♿ Accessibility Companion</h3>
+        <div class="toggle-row"><span>Live audio description (low vision)</span><div class="switch on" onclick="toggleSwitch(this)"><div class="knob"></div></div></div>
+        <div class="toggle-row"><span>Real-time captions</span><div class="switch on" onclick="toggleSwitch(this)"><div class="knob"></div></div></div>
+        <div class="toggle-row"><span>AI sign-language avatar</span><div class="switch" onclick="toggleSwitch(this)"><div class="knob"></div></div></div>
+        <div class="toggle-row"><span>Plain-language / simplified mode</span><div class="switch" onclick="toggleSwitch(this)"><div class="knob"></div></div></div>
+        <div class="toggle-row" style="border-bottom:none;"><span>Wheelchair-accessible routing only</span><div class="switch on" onclick="toggleSwitch(this)"><div class="knob"></div></div></div>
+      </div>
+      <div class="card">
+        <h3>🔊 Sample Generated Audio Description</h3>
+        <p style="color:var(--muted);font-size:13px;">"You're approaching Gate D. The ramp entrance is 12 meters ahead on your left. Crowd density is currently low. Nearest accessible seating elevator is 30 meters past the ramp."</p>
+        <h3 style="margin-top:20px;">♿ Accessible Route Preview</h3>
+        <p style="color:var(--muted);font-size:13px;">Route recalculated to avoid stairs, current crowd surge near Gate C, and ongoing concourse construction — adds 4 min, avoids all obstacles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSPORT -->
+  <section class="panel" id="transport">
+    <div class="grid2">
+      <div class="card">
+        <h3>🚌 Transportation &amp; Sustainability Advisor</h3>
+        <p style="color:var(--muted);font-size:13px;">Personalized multimodal routing with AI-generated carbon comparisons.</p>
+        <div class="route-card best"><div>🚈 Transit + Shuttle<br><span class="co2">38 min · <b>2.1 kg CO₂ saved</b> vs rideshare</span></div><div>✅ Recommended</div></div>
+        <div class="route-card"><div>🚗 Rideshare<br><span class="co2">24 min · 4.8 kg CO₂</span></div><div>$$$</div></div>
+        <div class="route-card"><div>🚲 Bike + Walk<br><span class="co2">52 min · 0 kg CO₂</span></div><div>🌱 Greenest</div></div>
+        <div class="route-card"><div>🚉 Regional Rail<br><span class="co2">45 min · 1.0 kg CO₂</span></div><div>$</div></div>
+      </div>
+      <div class="card">
+        <h3>🌱 Tournament Sustainability Tracker</h3>
+        <p style="color:var(--muted);font-size:13px;">Aggregated, anonymized fan choices feed AI-optimized shuttle scheduling.</p>
+        <div class="kpi" style="width:100%;margin:0 0 10px;"><div class="n">61%</div><div class="l">FANS CHOSE LOW-EMISSION TRANSIT TODAY</div></div>
+        <div class="kpi" style="width:100%;"><div class="n">18.4t</div><div class="l">CO₂ AVOIDED THIS MATCHDAY (EST.)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="panel" id="dashboard">
+    <div class="card">
+      <h3>🖥️ Real-Time Decision Support — Control Room Briefing</h3>
+      <div class="brief">
+        <span class="tag2">14:32 — AI Situation Briefing:</span> Overall status <b>Nominal</b>. Gate C concourse trending toward high density (92% in ~18 min) — recommend early lane 3 opening. Weather: clear, no impact expected before kickoff. Transit: Blue Line running 6 min behind schedule due to volume — shuttle dispatch increased +2 units. Social sentiment: 94% positive, isolated complaints about merchandise queue length at Stand 4. No active safety incidents beyond standard first-aid volume.
+        <br><br>
+        <span class="tag2">Recommended actions (ranked):</span>
+        <ol style="margin:6px 0 0 18px;">
+          <li>Open Gate C overflow lane 3 now (highest impact, low cost)</li>
+          <li>Add 1 additional merchandise register at Stand 4</li>
+          <li>Pre-position 2 extra shuttles at Transit Hub B for post-match surge</li>
+        </ol>
+      </div>
+      <button onclick="regenBrief()" style="margin-top:14px;background:var(--green);border:none;color:white;padding:10px 16px;border-radius:8px;cursor:pointer;">🔄 Ask "What if we open north gates 30 min early?"</button>
+      <div id="whatif" style="margin-top:12px;font-size:13px;color:var(--muted);display:none;"></div>
+    </div>
+  </section>
+
+  <footer>StadiumPulse AI — Conceptual GenAI prototype for FIFA World Cup 2026 stadium operations. All data shown is simulated for demonstration.</footer>
+</main>
+
+<script>
+// Nav switching
+document.querySelectorAll('#nav button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.p).classList.add('active');
+  });
+});
+
+// Chat demo
+const responses = {
+  "how do i get to gate c from here?": "🧭 Gate C is 210m away. Head straight past the merchandise stand, turn right at the food court, then follow the green floor markers. Estimated walk: 4 minutes. Current crowd density on this route: Low.",
+  "where is the nearest accessible restroom?": "♿ The nearest accessible restroom is 60m to your left, next to Guest Services Booth 2. It has a wheelchair-accessible stall and baby-changing station.",
+  "¿dónde está mi asiento, sección 214?": "🎟️ Sección 214 está en el nivel superior, entrada Este. Sube por el ascensor B (a 30m) y sigue las señales verdes. ¡Tu asiento 214-12 está cerca del pasillo!",
+  "where can i get halal food nearby?": "🍽️ There are 3 halal-certified vendors nearby: Stand 7 (80m), Food Court B (150m), and a halal cart near Gate D (200m). Stand 7 currently has the shortest line (~3 min wait)."
+};
+function addMsg(text, cls){
+  const win = document.getElementById('chatWin');
+  const div = document.createElement('div');
+  div.className = 'msg ' + cls;
+  div.textContent = text;
+  win.appendChild(div);
+  win.scrollTop = win.scrollHeight;
+}
+function respond(q){
+  const key = q.trim().toLowerCase();
+  const r = responses[key] || "🤖 (Demo mode) In production, this would be answered instantly by the GenAI Concierge, grounded in live venue data, in the fan's own language.";
+  setTimeout(()=>addMsg(r,'bot'), 500);
+}
+function sendChat(){
+  const input = document.getElementById('chatInput');
+  if(!input.value.trim()) return;
+  addMsg(input.value,'user');
+  respond(input.value);
+  input.value='';
+}
+function askDemo(q){
+  addMsg(q,'user');
+  respond(q);
+}
+
+// Ops copilot
+function askOps(){
+  const input = document.getElementById('opsInput');
+  if(!input.value.trim()) return;
+  const val = input.value;
+  input.value='';
+  alert('🎧 Ops Copilot: (demo) Instantly answers "'+val+'" using grounded SOPs, then logs and translates for the whole team.');
+}
+setTimeout(()=>{
+  document.getElementById('briefing').innerHTML = "☀️ <b>Matchday Briefing — Gate Staff, Shift 2</b><br>Expected attendance: 81,200 (98% capacity). Peak arrival surge expected 60–30 min before kickoff. Weather: clear, 24°C. 3 VIP groups arriving via West Gate at 16:40. Accessibility: 2 wheelchair sections at capacity — direct overflow requests to Section 130. Reminder: bag policy updated this week, clear bags only.";
+},600);
+
+// Crowd map
+const zoneNames = ["Gate A","Gate B","Gate C","Gate D","Concourse N","Concourse S","Transit Hub","Fan Zone","Food Court","Merch Row","Stand 4","Parking"];
+function randColor(){
+  const r = Math.random();
+  if(r>0.85) return {bg:"#f87171", label:"High"};
+  if(r>0.5) return {bg:"#facc15", label:"Med"};
+  return {bg:"#4ade80", label:"Low"};
+}
+function renderMap(){
+  const map = document.getElementById('venueMap');
+  map.innerHTML='';
+  zoneNames.forEach(name=>{
+    const c = name==="Gate C" ? {bg:"#f87171",label:"92%"} : randColor();
+    const d = document.createElement('div');
+    d.className='zone';
+    d.style.background=c.bg;
+    d.textContent = name.length>10? name.split(' ')[0]: name;
+    d.title = name+': '+ (c.label);
+    map.appendChild(d);
+  });
+}
+renderMap();
+function regenForecast(){
+  renderMap();
+  const msgs = [
+    "⚠️ <b>AI Forecast:</b> Gate C will reach 92% capacity in ~18 minutes. Recommended action: open overflow lane 3, redirect concourse signage to Gate D.",
+    "✅ <b>AI Forecast:</b> All zones trending below 70% capacity for the next 30 minutes. No action needed.",
+    "⚠️ <b>AI Forecast:</b> Transit Hub arrivals spiking post-halftime. Recommend +2 shuttle dispatch and staggered exit announcements in EN/ES/FR."
+  ];
+  document.getElementById('crowdAlert').innerHTML = msgs[Math.floor(Math.random()*msgs.length)];
+}
+
+// Accessibility toggles
+function toggleSwitch(el){ el.classList.toggle('on'); }
+
+// Dashboard what-if
+function regenBrief(){
+  const box = document.getElementById('whatif');
+  box.style.display='block';
+  box.innerHTML = '🤔 Simulating scenario...';
+  setTimeout(()=>{
+    box.innerHTML = '<b style="color:#4ade80;">AI Simulation:</b> Opening north gates 30 min early would reduce projected Gate C peak density from 92% to ~68%, but requires 4 additional stewards and early concession staffing. Net effect: <b>positive</b> — recommend approving with Operations Manager sign-off.';
+  }, 900);
+}
+</script>
+</body>
+</html>
